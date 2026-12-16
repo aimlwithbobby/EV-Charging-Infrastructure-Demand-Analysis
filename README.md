@@ -2,10 +2,15 @@
 
 <h1>EV Charging Infrastructure Demand Analysis</h1>
 
-<p>A data analysis project for exploring electric vehicle adoption and charging infrastructure coverage across European cities.</p>
+<p>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-blue.svg" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/Streamlit-1.32%2B-red.svg" alt="Streamlit 1.32+">
+  <img src="https://img.shields.io/badge/MySQL-8.0%2B-orange.svg" alt="MySQL 8.0+">
+  <img src="https://img.shields.io/badge/Scikit--Learn-1.3%2B-yellow.svg" alt="Scikit-learn 1.3+">
+  <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Project status: active">
+</p>
 
-<p><strong>Tools</strong><br>
-Python · Pandas · NumPy · Streamlit · Plotly · MySQL · SQL · scikit-learn · Jupyter</p>
+<p>This project analyzes city-level EV adoption and charging availability to identify potential coverage gaps and prioritize areas for further review.</p>
 
 </div>
 
