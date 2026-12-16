@@ -1,19 +1,30 @@
-# EV Charging Infrastructure Demand Analysis
+<div align="center">
 
-A data analysis project for exploring electric vehicle adoption and charging infrastructure coverage across European cities. It combines a prepared city-by-month dataset, exploratory analysis, SQL business questions, model outputs, and an interactive Streamlit dashboard.
+<h1>EV Charging Infrastructure Demand Analysis</h1>
+
+<p>A data analysis project for exploring electric vehicle adoption and charging infrastructure coverage across European cities.</p>
+
+<p><strong>Tools</strong><br>
+Python · Pandas · NumPy · Streamlit · Plotly · MySQL · SQL · scikit-learn · Jupyter</p>
+
+</div>
+
+The project combines a prepared city-by-month dataset, exploratory analysis, SQL business questions, model outputs, and an interactive Streamlit dashboard.
 
 The dashboard helps explore where EV registrations and charging provision appear out of balance. Its source CSV and notebook do not identify an upstream data provider or collection method. The data should therefore be treated as a project-supplied analysis dataset until its provenance is documented; do not present it as verified official statistics.
 
 ## Project at a glance
 
-| Item | Included project data |
-|---|---:|
-| Raw input file | 14,120 rows and 27 columns |
-| Prepared dashboard file | 13,375 rows and 58 columns |
-| Period in prepared file | January 2021–December 2025 |
-| Countries | 24 |
-| Distinct cities | 227 |
-| Latest prepared month | December 2025 |
+<table align="center">
+<thead><tr><th align="center">Item</th><th align="center">Included project data</th></tr></thead>
+<tbody>
+<tr><td align="center">Raw input file</td><td align="center">14,120 rows and 27 columns</td></tr>
+<tr><td align="center">Prepared dashboard file</td><td align="center">13,375 rows and 58 columns</td></tr>
+<tr><td align="center">Period in prepared file</td><td align="center">January 2021–December 2025</td></tr>
+<tr><td align="center">Countries</td><td align="center">24</td></tr>
+<tr><td align="center">Distinct cities</td><td align="center">227</td></tr>
+<tr><td align="center">Latest prepared month</td><td align="center">December 2025</td></tr>
+</tbody></table>
 
 The dashboard loads `Outputs/Data/ev_data_cleaned_final.csv` first. The figures in `Screenshots/` are static, data-backed previews, not screenshots of the running Streamlit interface. The application provides interactive filters, navigation, charts, and CSV downloads.
 
@@ -71,11 +82,13 @@ flowchart LR
 
 ### Files and grain
 
-| File | Role | Size |
-|---|---|---:|
-| `Data/europe_ev_dataset.csv` | Source CSV used by the project | 14,120 rows, 27 columns |
-| `Outputs/Data/ev_data_cleaned_final.csv` | Prepared dataset loaded by the dashboard | 13,375 rows, 58 columns |
-| `Outputs/cleaned_ev_data.csv` | Additional cleaned-data export | See file for its current contents |
+<table align="center">
+<thead><tr><th align="center">File</th><th align="center">Role</th><th align="center">Size</th></tr></thead>
+<tbody>
+<tr><td align="center"><code>Data/europe_ev_dataset.csv</code></td><td align="center">Source CSV used by the project</td><td align="center">14,120 rows, 27 columns</td></tr>
+<tr><td align="center"><code>Outputs/Data/ev_data_cleaned_final.csv</code></td><td align="center">Prepared dataset loaded by the dashboard</td><td align="center">13,375 rows, 58 columns</td></tr>
+<tr><td align="center"><code>Outputs/cleaned_ev_data.csv</code></td><td align="center">Additional cleaned-data export</td><td align="center">See file for its current contents</td></tr>
+</tbody></table>
 
 The data is organized as city-level observations by month. The prepared file spans 2021–2025 and includes 24 countries and 227 distinct city names across the full period. The raw and prepared files differ because the notebook applies the documented cleaning steps below; it does not simply remove missing rows.
 
@@ -87,13 +100,15 @@ The repository contains no source URL, license, collection date, or attribution 
 
 The notebook's recorded transformations account for the prepared row count:
 
-| Step | Rows remaining | Change |
-|---|---:|---:|
-| Raw input | 14,120 | — |
-| Remove exact duplicate rows | 13,632 | 488 removed |
-| Keep months 1–12 and years 2021–2025 | 13,472 | 160 removed |
-| Drop rows missing `city` | 13,413 | 59 removed |
-| Drop rows where `charging_stations` is negative | 13,375 | 38 removed |
+<table align="center">
+<thead><tr><th align="center">Step</th><th align="center">Rows remaining</th><th align="center">Change</th></tr></thead>
+<tbody>
+<tr><td align="center">Raw input</td><td align="center">14,120</td><td align="center">Starting row count</td></tr>
+<tr><td align="center">Remove exact duplicate rows</td><td align="center">13,632</td><td align="center">488 removed</td></tr>
+<tr><td align="center">Keep months 1–12 and years 2021–2025</td><td align="center">13,472</td><td align="center">160 removed</td></tr>
+<tr><td align="center">Drop rows missing <code>city</code></td><td align="center">13,413</td><td align="center">59 removed</td></tr>
+<tr><td align="center">Drop rows where <code>charging_stations</code> is negative</td><td align="center">13,375</td><td align="center">38 removed</td></tr>
+</tbody></table>
 
 The cleaning cell also imputes missing values in `ev_registrations`, `charging_stations`, `demand_score`, and `population` with each field's median. It caps `demand_score` at 200 and `ev_registrations` at the 99th percentile, title-cases `country` and `infra_status`, creates `date`, and sorts by country, state, city, and date. The 30 additional prepared fields are five calendar features, 18 one- and three-period lags, four prior three-period rolling means, and three city-level averages.
 
@@ -101,17 +116,19 @@ The cleaning cell also imputes missing values in `ev_registrations`, `charging_s
 
 The prepared file has 58 fields, grouped below by their purpose. Column names are shown exactly as they appear in the CSV.
 
-| Field group | Columns | Description |
-|---|---|---|
-| Location and time (7) | `country`, `state`, `city`, `year`, `month`, `date`, `quarter` | Geographic identifiers and observation period. |
-| Population and geography (4) | `population`, `population_density`, `latitude`, `longitude` | City population context and coordinates. |
-| EV registrations and mix (6) | `ev_registrations`, `bev_registrations`, `phev_registrations`, `ev_stock_city`, `ev_market_share_pct`, `bev_share_pct` | Monthly registrations, estimated stock, and market-share fields. |
-| Charging and coverage (5) | `charging_stations`, `charging_points`, `ev_per_station`, `station_density`, `coverage_gap` | Charging availability and coverage indicators. In the prepared file, `coverage_gap` exactly matches `max(ev_per_station - 22, 0)`; the project does not document why 22 is the chosen reference point. |
-| Growth, demand, and status (6) | `monthly_growth_pct`, `yoy_growth_pct`, `demand_score`, `priority_score`, `infra_status`, `city_tier` | Growth, prioritization, and infrastructure classification fields. |
-| Adoption and calendar features (5) | `adoption_stage`, `month_name`, `month_sin`, `month_cos`, `season` | Adoption-stage and seasonal/calendar encodings. |
-| One- and three-period lags (18) | `ev_registrations_lag1`, `ev_registrations_lag3`, `bev_registrations_lag1`, `bev_registrations_lag3`, `phev_registrations_lag1`, `phev_registrations_lag3`, `charging_stations_lag1`, `charging_stations_lag3`, `charging_points_lag1`, `charging_points_lag3`, `monthly_growth_pct_lag1`, `monthly_growth_pct_lag3`, `yoy_growth_pct_lag1`, `yoy_growth_pct_lag3`, `demand_score_lag1`, `demand_score_lag3`, `priority_score_lag1`, `priority_score_lag3` | Historical values from one or three periods earlier for the listed measures. Early periods may not have a prior value. |
-| Three-period rolling averages (4) | `ev_registrations_roll3_mean`, `charging_stations_roll3_mean`, `demand_score_roll3_mean`, `priority_score_roll3_mean` | Rolling three-period averages for the listed measures. |
-| City summary features (3) | `city_avg_ev`, `city_avg_gap`, `city_avg_priority` | Per-city averages calculated across the full dataset history. These features include future periods relative to earlier rows and should not be used for time-based prediction without recomputing them inside each training fold. |
+<table align="center">
+<thead><tr><th align="center">Field group</th><th align="center">Columns</th><th align="center">Description</th></tr></thead>
+<tbody>
+<tr><td align="center">Location and time (7)</td><td align="center"><code>country</code>, <code>state</code>, <code>city</code>, <code>year</code>, <code>month</code>, <code>date</code>, <code>quarter</code></td><td align="center">Geographic identifiers and observation period.</td></tr>
+<tr><td align="center">Population and geography (4)</td><td align="center"><code>population</code>, <code>population_density</code>, <code>latitude</code>, <code>longitude</code></td><td align="center">City population context and coordinates.</td></tr>
+<tr><td align="center">EV registrations and mix (6)</td><td align="center"><code>ev_registrations</code>, <code>bev_registrations</code>, <code>phev_registrations</code>, <code>ev_stock_city</code>, <code>ev_market_share_pct</code>, <code>bev_share_pct</code></td><td align="center">Monthly registrations, estimated stock, and market-share fields.</td></tr>
+<tr><td align="center">Charging and coverage (5)</td><td align="center"><code>charging_stations</code>, <code>charging_points</code>, <code>ev_per_station</code>, <code>station_density</code>, <code>coverage_gap</code></td><td align="center">Charging availability and coverage indicators. In the prepared file, <code>coverage_gap</code> exactly matches <code>max(ev_per_station - 22, 0)</code>; the project does not document why 22 is the chosen reference point.</td></tr>
+<tr><td align="center">Growth, demand, and status (6)</td><td align="center"><code>monthly_growth_pct</code>, <code>yoy_growth_pct</code>, <code>demand_score</code>, <code>priority_score</code>, <code>infra_status</code>, <code>city_tier</code></td><td align="center">Growth, prioritization, and infrastructure classification fields.</td></tr>
+<tr><td align="center">Adoption and calendar features (5)</td><td align="center"><code>adoption_stage</code>, <code>month_name</code>, <code>month_sin</code>, <code>month_cos</code>, <code>season</code></td><td align="center">Adoption-stage and seasonal/calendar encodings.</td></tr>
+<tr><td align="center">One- and three-period lags (18)</td><td align="center"><code>ev_registrations_lag1</code>, <code>ev_registrations_lag3</code>, <code>bev_registrations_lag1</code>, <code>bev_registrations_lag3</code>, <code>phev_registrations_lag1</code>, <code>phev_registrations_lag3</code>, <code>charging_stations_lag1</code>, <code>charging_stations_lag3</code>, <code>charging_points_lag1</code>, <code>charging_points_lag3</code>, <code>monthly_growth_pct_lag1</code>, <code>monthly_growth_pct_lag3</code>, <code>yoy_growth_pct_lag1</code>, <code>yoy_growth_pct_lag3</code>, <code>demand_score_lag1</code>, <code>demand_score_lag3</code>, <code>priority_score_lag1</code>, <code>priority_score_lag3</code></td><td align="center">Historical values from one or three periods earlier. Early periods may not have a prior value.</td></tr>
+<tr><td align="center">Three-period rolling averages (4)</td><td align="center"><code>ev_registrations_roll3_mean</code>, <code>charging_stations_roll3_mean</code>, <code>demand_score_roll3_mean</code>, <code>priority_score_roll3_mean</code></td><td align="center">Prior three-period rolling averages for the listed measures.</td></tr>
+<tr><td align="center">City summary features (3)</td><td align="center"><code>city_avg_ev</code>, <code>city_avg_gap</code>, <code>city_avg_priority</code></td><td align="center">Per-city averages calculated across the full dataset history. These features include future periods relative to earlier rows and should not be used for time-based prediction without recomputing them inside each training fold.</td></tr>
+</tbody></table>
 
 ### How to interpret dashboard measures
 
@@ -133,14 +150,16 @@ The prepared file has 58 fields, grouped below by their purpose. Column names ar
 
 The SQL script is [`SQL/ev_charging_analysis.sql`](SQL/ev_charging_analysis.sql). It creates the `ev_charging_analysis` database and the `ev_data` table, then provides queries and views for:
 
-| Question | Analysis |
-|---|---|
-| Which cities rank highest for infrastructure investment review? | Average priority score and coverage gap by city. |
-| Where is EV adoption changing month to month? | Monthly totals and a previous-month comparison using `LAG()`. |
-| How does infrastructure status differ across locations? | City counts and average priority, gap, and EV-per-station measures. |
-| Which locations look like charging deserts? | Cities marked `Critical Gap` or `Needs Attention`, ranked by coverage gap. |
-| How do gaps vary by city tier? | Average registrations, stations, coverage gap, and priority by tier. |
-| How does EV adoption change year over year? | Annual totals and year-over-year growth. |
+<table align="center">
+<thead><tr><th align="center">Question</th><th align="center">Analysis</th></tr></thead>
+<tbody>
+<tr><td align="center">Which cities rank highest for infrastructure investment review?</td><td align="center">Average priority score and coverage gap by city.</td></tr>
+<tr><td align="center">Where is EV adoption changing month to month?</td><td align="center">Monthly totals and a previous-month comparison using <code>LAG()</code>.</td></tr>
+<tr><td align="center">How does infrastructure status differ across locations?</td><td align="center">City counts and average priority, gap, and EV-per-station measures.</td></tr>
+<tr><td align="center">Which locations look like charging deserts?</td><td align="center">Cities marked <code>Critical Gap</code> or <code>Needs Attention</code>, ranked by coverage gap.</td></tr>
+<tr><td align="center">How do gaps vary by city tier?</td><td align="center">Average registrations, stations, coverage gap, and priority by tier.</td></tr>
+<tr><td align="center">How does EV adoption change year over year?</td><td align="center">Annual totals and year-over-year growth.</td></tr>
+</tbody></table>
 
 Saved query outputs are in `Outputs/SQL_Results/`. The database is optional for running the Streamlit dashboard.
 
@@ -234,13 +253,15 @@ EV-Charging-Infrastructure-Demand-Analysis/
 
 ## Technology
 
-| Purpose | Tools |
-|---|---|
-| Dashboard | Streamlit, Plotly |
-| Data processing | Python, Pandas, NumPy |
-| Analysis and modeling | Jupyter, scikit-learn, Matplotlib, Seaborn |
-| Database analysis | MySQL, SQLAlchemy, PyMySQL |
-| Configuration | python-dotenv |
+<table align="center">
+<thead><tr><th align="center">Purpose</th><th align="center">Tools</th></tr></thead>
+<tbody>
+<tr><td align="center">Dashboard</td><td align="center">Streamlit, Plotly</td></tr>
+<tr><td align="center">Data processing</td><td align="center">Python, Pandas, NumPy</td></tr>
+<tr><td align="center">Analysis and modeling</td><td align="center">Jupyter, scikit-learn, Matplotlib, Seaborn</td></tr>
+<tr><td align="center">Database analysis</td><td align="center">MySQL, SQLAlchemy, PyMySQL</td></tr>
+<tr><td align="center">Configuration</td><td align="center">python-dotenv</td></tr>
+</tbody></table>
 
 ## Resume-ready project summary
 
