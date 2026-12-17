@@ -4,7 +4,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue.svg" alt="Python 3.9+">
-  <img src="https://img.shields.io/badge/Streamlit-1.32%2B-red.svg" alt="Streamlit 1.32+">
+  <img src="https://img.shields.io/badge/Streamlit-1.55%2B-red.svg" alt="Streamlit 1.55+">
   <img src="https://img.shields.io/badge/MySQL-8.0%2B-orange.svg" alt="MySQL 8.0+">
   <img src="https://img.shields.io/badge/Scikit--Learn-1.3%2B-yellow.svg" alt="Scikit-learn 1.3+">
   <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Project status: active">
@@ -35,7 +35,7 @@ The dashboard loads `Outputs/Data/ev_data_cleaned_final.csv` first. The figures 
 
 ## What the project contains
 
-- A Streamlit dashboard with country, year, and infrastructure-status filters, plus Overview, Priority Cities, Geography, and Data tabs.
+- A Streamlit dashboard with country, year, and infrastructure-status filters, plus Overview, Trends, Priority Cities, Geography, Feature Intelligence, SQL Insights, Forecast, Data and Exports, and About sections.
 - Summary metrics, a monthly EV registration trend, an infrastructure-status view, a city priority ranking, a location plot, and filtered-data and priority-city CSV downloads.
 - A Jupyter notebook covering data loading, validation, cleaning, feature engineering, exploratory analysis, SQL analysis, and modeling.
 - MySQL schema and analytical queries for investment priorities, monthly and yearly growth, infrastructure status, charging deserts, and city-tier gaps.
